@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Confession</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #a8e0ff, #d0f0ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Envelope */
+    .envelope {
+      width: 500px;
+      height: 400px;
+      background: #8b0000;
+      margin: auto;
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .envelope:hover {
+      transform: scale(1.1);
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 70px solid transparent;
+      border-right: 70px solid transparent;
+      border-bottom: 45px solid #a00000;
+    }
+
+    .open-text {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    /* Message Box */
+    .message-box {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      height: 70vh; /* responsive height */
+      overflow-y: auto; /* scroll if long */
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: left;
+    }
+
+    .message-box p {
+      font-size: 40px;
+      line-height: 1.6;
+      white-space: pre-line; /* keeps spacing */
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 500px) {
+      .message-box {
+        height: 75vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- FIRST SCREEN -->
+  <div id="homeScreen">
+    <div class="envelope" onclick="openMessage()"></div>
+    <div class="open-text">OPEN IT</div>
+  </div>
+
+  <!-- CONFESSION SCREEN -->
+  <div id="messageScreen" class="hidden">
+    <div class="message-box">
+      <p>
+wow peace ✌️😚🫰 
+nag expect ka ba? ayoko him ka, him ka kaya, pag umiihi ka sa he ako sa she, HA HA HA HA
+
+
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function openMessage() {
+    document.getElementById("homeScreen").classList.add("hidden");
+    document.getElementById("messageScreen").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
